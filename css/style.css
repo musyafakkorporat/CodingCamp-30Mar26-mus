@@ -1,0 +1,273 @@
+/* ── CSS Custom Properties (Theming) ──────────────────────────────────────── */
+:root {
+  --bg: #f5f5f5;
+  --fg: #222;
+  --border: #ddd;
+  --card-bg: #fff;
+  --input-border: #ccc;
+  --muted: #555;
+  --muted-light: #888;
+  --btn-primary: #0066cc;
+  --btn-primary-hover: #0052a3;
+  --btn-danger: #e74c3c;
+  --btn-danger-hover: #c0392b;
+  --error-color: #c0392b;
+  --warning-bg: #fff3cd;
+  --warning-border: #ffc107;
+  --warning-color: #856404;
+  --li-border: #eee;
+}
+
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --fg: #eee;
+  --border: #444;
+  --card-bg: #2a2a2a;
+  --input-border: #555;
+  --muted: #aaa;
+  --muted-light: #777;
+  --btn-primary: #3399ff;
+  --btn-primary-hover: #1a7fe0;
+  --btn-danger: #e74c3c;
+  --btn-danger-hover: #c0392b;
+  --error-color: #ff6b6b;
+  --warning-bg: #3a2e00;
+  --warning-border: #ffc107;
+  --warning-color: #ffd966;
+  --li-border: #333;
+}
+
+/* ── Reset / Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 1rem;
+}
+
+/* ── Layout: centered container ──────────────────────────────────────────── */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Theme toggle ─────────────────────────────────────────────────────────── */
+#theme-toggle {
+  padding: 0.3rem 0.7rem;
+  background: var(--card-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+#theme-toggle:hover {
+  border-color: var(--btn-primary);
+}
+
+/* ── Storage warning banner ───────────────────────────────────────────────── */
+#storage-warning {
+  display: none;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-color);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#storage-warning.visible {
+  display: block;
+}
+
+/* ── Balance display ──────────────────────────────────────────────────────── */
+#balance-amount {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* ── Form row ─────────────────────────────────────────────────────────────── */
+#transaction-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#transaction-form input,
+#transaction-form select {
+  flex: 1 1 140px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--fg);
+}
+
+#transaction-form button[type="submit"] {
+  padding: 0.45rem 1rem;
+  background: var(--btn-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background: var(--btn-primary-hover);
+}
+
+/* ── Form error ───────────────────────────────────────────────────────────── */
+#form-error {
+  color: var(--error-color);
+  font-size: 0.875rem;
+  min-height: 1.2em;
+  margin-top: 0.25rem;
+}
+
+/* ── Sort controls ────────────────────────────────────────────────────────── */
+#sort-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#sort-controls select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--fg);
+}
+
+/* ── Transaction list ─────────────────────────────────────────────────────── */
+#transaction-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-bg);
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--li-border);
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+#transaction-list .tx-name {
+  flex: 1;
+}
+
+#transaction-list .tx-amount {
+  font-weight: bold;
+  min-width: 60px;
+  text-align: right;
+}
+
+#transaction-list .tx-category {
+  color: var(--muted);
+  min-width: 80px;
+}
+
+#transaction-list li button {
+  padding: 0.2rem 0.5rem;
+  background: var(--btn-danger);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+#transaction-list li button:hover {
+  background: var(--btn-danger-hover);
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+#transaction-list li.empty-state {
+  justify-content: center;
+  color: var(--muted-light);
+  font-style: italic;
+  padding: 1rem;
+}
+
+/* ── Custom category form ─────────────────────────────────────────────────── */
+#custom-category-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#custom-category-section input {
+  flex: 1 1 140px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--fg);
+}
+
+#custom-category-section button {
+  padding: 0.45rem 1rem;
+  background: var(--btn-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+#custom-category-section button:hover {
+  background: var(--btn-primary-hover);
+}
+
+#category-error {
+  color: var(--error-color);
+  font-size: 0.875rem;
+  min-height: 1.2em;
+  margin-top: 0.25rem;
+}
+
+/* ── Chart canvas ─────────────────────────────────────────────────────────── */
+#spending-chart {
+  display: block;
+  max-width: 320px;
+  max-height: 320px;
+  margin: 0 auto;
+}
